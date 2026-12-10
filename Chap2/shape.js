@@ -1,9 +1,9 @@
 "use strict";
-class Person {
-    name = '';
-}
-const jill = {
-    name: 'Jill',
-};
-const person = jill;
-console.log(person);
+// class Person {
+//   name: string = '';
+// }
+// const jill: { name: string } = {
+//   name: 'Jill',
+// };
+// const person: Person = jill;
+// console.log(person);

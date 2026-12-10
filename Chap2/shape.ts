@@ -1,10 +1,10 @@
-class Person {
-  name: string = '';
-}
+// class Person {
+//   name: string = '';
+// }
 
-const jill: { name: string } = {
-  name: 'Jill',
-};
+// const jill: { name: string } = {
+//   name: 'Jill',
+// };
 
-const person: Person = jill;
-console.log(person);
+// const person: Person = jill;
+// console.log(person);
