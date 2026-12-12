@@ -1,8 +1,30 @@
-import Home from "./Home";
+import { type ChangeEvent, useState, useMemo } from "react";
+
 import "./App.css";
+import { type UserType } from "./Home";
+import Awaitable from "./Awaitable";
+
+async function fetchData(url: string) {
+  const response = await fetch(url);
+  const users = await response.json();
+  return (Array.isArray(users) ? users : [users]) as UserType[];
+}
 
 function App() {
-  return <Home label="hello world" />;
+  const [id, setId] = useState("");
+  const idToGet = `https://jsonplaceholder.typicode.com/posts/${id}`;
+  const fetchPromise = useMemo(() => fetchData(idToGet), [idToGet]);
+
+  const onChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setId(e.target.value);
+  };
+
+  return (
+    <>
+      id: <input type="text" value={id} onChange={onChange} />
+      <Awaitable fetchPromise={fetchPromise} />
+    </>
+  );
 }
 
 export default App;
