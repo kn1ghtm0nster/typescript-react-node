@@ -3,7 +3,8 @@
 import "./App.css";
 // import { type UserType } from "./Home";
 // import Awaitable from "./Awaitable";
-import DeferredValue from "./DeferredValue";
+// import DeferredValue from "./DeferredValue";
+import Transitioner from "./Transitioner";
 
 // async function fetchData(url: string) {
 //   const response = await fetch(url);
@@ -24,7 +25,8 @@ function App() {
     <>
       {/* id: <input type="text" value={id} onChange={onChange} /> */}
       {/* <Awaitable fetchPromise={fetchPromise} /> */}
-      <DeferredValue />
+      {/* <DeferredValue /> */}
+      <Transitioner />
     </>
   );
 }
