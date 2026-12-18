@@ -12,6 +12,13 @@ export type Todo = {
   completed: boolean;
 };
 
+export type UserTodo = {
+  id: number;
+  userId: number;
+  username: string;
+  title: string;
+};
+
 export async function getUsers() {
   const url = 'https://jsonplaceholder.typicode.com/users';
   const response = await fetch(url);
