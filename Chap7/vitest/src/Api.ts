@@ -38,3 +38,27 @@ export async function getTodos() {
   }
   return [];
 }
+
+export const getUsersTodos = async (username: string): Promise<UserTodo[]> => {
+  const users = await getUsers();
+  const userByUserName = users.find((usr: User) => {
+    return (
+      usr.username.toLocaleLowerCase() === username.trim().toLocaleLowerCase()
+    );
+  });
+
+  if (userByUserName) {
+    const todos = await getTodos();
+    const userTodos = todos.filter((todo: Todo) => {
+      return todo.userId === userByUserName.id;
+    });
+
+    return userTodos.map((todo) => ({
+      id: todo.id,
+      userId: todo.userId,
+      username: userByUserName.username,
+      title: todo.title,
+    }));
+  }
+  return [];
+};
